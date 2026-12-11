@@ -1,47 +1,68 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FATI CALC</title>
 <style>
-body{background:#111;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;font-family:Arial}
-.calc{background:#222;padding:20px;border-radius:20px;border:2px solid #FFD700;width:320px;max-width:90vw}
-#ecran{width:100%;height:60px;font-size:30px;text-align:right;border-radius:10px;border:none;margin-bottom:15px;background:white;padding:5px;box-sizing:border-box}
-.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-button{height:55px;font-size:22px;border:none;border-radius:10px;font-weight:bold}
-.num{background:#444;color:white}
-.op{background:#FFD700;color:black}
-.eg{background:#25D366;color:white;grid-column:span 2}
-.clr{background:#ff4444;color:white}
-h2{color:#FFD700;text-align:center;margin:0 0 15px 0}
+* { box-sizing: border-box; }
+body { background: #111; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; font-family: Arial, sans-serif; }
+.calc { background: #222; padding: 20px; border-radius: 20px; border: 2px solid #FFD700; width: 330px; max-width: 95vw; }
+h2 { color: #FFD700; text-align: center; margin: 0 0 15px 0; font-size: 22px; }
+#ecran { width: 100%; height: 65px; font-size: 32px; text-align: right; border-radius: 12px; border: none; margin-bottom: 15px; background: #fff; padding: 10px; color: #000; }
+.btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+button { height: 60px; font-size: 22px; border: none; border-radius: 12px; font-weight: bold; cursor: pointer; }
+button:active { opacity: 0.7; }
+.num { background: #444; color: #fff; }
+.op { background: #FFD700; color: #000; }
+.eg { background: #25D366; color: #fff; grid-column: span 2; }
+.clr { background: #ff4444; color: #fff; }
 </style>
 </head>
 <body>
 <div class="calc">
 <h2>💎 FATI CALC 💎</h2>
-<input id="ecran" readonly>
+<input id="ecran" type="text" readonly placeholder="0">
 <div class="btns">
-<button class="clr" onclick="document.getElementById('ecran').value=''">C</button>
-<button class="num" onclick="document.getElementById('ecran').value+='('">(</button>
-<button class="num" onclick="document.getElementById('ecran').value+=')'">)</button>
-<button class="op" onclick="document.getElementById('ecran').value+='/'">÷</button>
-<button class="num" onclick="document.getElementById('ecran').value+='7'">7</button>
-<button class="num" onclick="document.getElementById('ecran').value+='8'">8</button>
-<button class="num" onclick="document.getElementById('ecran').value+='9'">9</button>
-<button class="op" onclick="document.getElementById('ecran').value+='*'">×</button>
-<button class="num" onclick="document.getElementById('ecran').value+='4'">4</button>
-<button class="num" onclick="document.getElementById('ecran').value+='5'">5</button>
-<button class="num" onclick="document.getElementById('ecran').value+='6'">6</button>
-<button class="op" onclick="document.getElementById('ecran').value+='-'">-</button>
-<button class="num" onclick="document.getElementById('ecran').value+='1'">1</button>
-<button class="num" onclick="document.getElementById('ecran').value+='2'">2</button>
-<button class="num" onclick="document.getElementById('ecran').value+='3'">3</button>
-<button class="op" onclick="document.getElementById('ecran').value+='+'">+</button>
-<button class="num" onclick="document.getElementById('ecran').value+='0'">0</button>
-<button class="num" onclick="document.getElementById('ecran').value+='.'">.</button>
-<button class="eg" onclick="try{document.getElementById('ecran').value=eval(document.getElementById('ecran').value)}catch(e){document.getElementById('ecran').value='Erreur'}">=</button>
+<button class="clr" onclick="effacer()">C</button>
+<button class="num" onclick="ajout('(')">(</button>
+<button class="num" onclick="ajout(')')">)</button>
+<button class="op" onclick="ajout('/')">÷</button>
+<button class="num" onclick="ajout('7')">7</button>
+<button class="num" onclick="ajout('8')">8</button>
+<button class="num" onclick="ajout('9')">9</button>
+<button class="op" onclick="ajout('*')">×</button>
+<button class="num" onclick="ajout('4')">4</button>
+<button class="num" onclick="ajout('5')">5</button>
+<button class="num" onclick="ajout('6')">6</button>
+<button class="op" onclick="ajout('-')">-</button>
+<button class="num" onclick="ajout('1')">1</button>
+<button class="num" onclick="ajout('2')">2</button>
+<button class="num" onclick="ajout('3')">3</button>
+<button class="op" onclick="ajout('+')">+</button>
+<button class="num" onclick="ajout('0')">0</button>
+<button class="num" onclick="ajout('.')">.</button>
+<button class="eg" onclick="calculer()">=</button>
 </div>
 </div>
+<script>
+function ajout(v) {
+  var e = document.getElementById('ecran');
+  e.value = e.value + v;
+}
+function effacer() {
+  document.getElementById('ecran').value = '';
+}
+function calculer() {
+  var e = document.getElementById('ecran');
+  try {
+    var r = eval(e.value);
+    e.value = r;
+  } catch(err) {
+    e.value = 'Erreur';
+  }
+}
+</script>
 </body>
 </html>
