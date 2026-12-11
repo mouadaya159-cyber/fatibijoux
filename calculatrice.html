@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FATI CALC</title>
+<style>
+body{background:#111;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;font-family:Arial}
+.calc{background:#222;padding:20px;border-radius:20px;border:2px solid #FFD700;width:320px;max-width:90vw}
+#ecran{width:100%;height:60px;font-size:30px;text-align:right;border-radius:10px;border:none;margin-bottom:15px;background:white;padding:5px;box-sizing:border-box}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+button{height:55px;font-size:22px;border:none;border-radius:10px;font-weight:bold}
+.num{background:#444;color:white}
+.op{background:#FFD700;color:black}
+.eg{background:#25D366;color:white;grid-column:span 2}
+.clr{background:#ff4444;color:white}
+h2{color:#FFD700;text-align:center;margin:0 0 15px 0}
+</style>
+</head>
+<body>
+<div class="calc">
+<h2>💎 FATI CALC 💎</h2>
+<input id="ecran" readonly>
+<div class="btns">
+<button class="clr" onclick="document.getElementById('ecran').value=''">C</button>
+<button class="num" onclick="document.getElementById('ecran').value+='('">(</button>
+<button class="num" onclick="document.getElementById('ecran').value+=')'">)</button>
+<button class="op" onclick="document.getElementById('ecran').value+='/'">÷</button>
+<button class="num" onclick="document.getElementById('ecran').value+='7'">7</button>
+<button class="num" onclick="document.getElementById('ecran').value+='8'">8</button>
+<button class="num" onclick="document.getElementById('ecran').value+='9'">9</button>
+<button class="op" onclick="document.getElementById('ecran').value+='*'">×</button>
+<button class="num" onclick="document.getElementById('ecran').value+='4'">4</button>
+<button class="num" onclick="document.getElementById('ecran').value+='5'">5</button>
+<button class="num" onclick="document.getElementById('ecran').value+='6'">6</button>
+<button class="op" onclick="document.getElementById('ecran').value+='-'">-</button>
+<button class="num" onclick="document.getElementById('ecran').value+='1'">1</button>
+<button class="num" onclick="document.getElementById('ecran').value+='2'">2</button>
+<button class="num" onclick="document.getElementById('ecran').value+='3'">3</button>
+<button class="op" onclick="document.getElementById('ecran').value+='+'">+</button>
+<button class="num" onclick="document.getElementById('ecran').value+='0'">0</button>
+<button class="num" onclick="document.getElementById('ecran').value+='.'">.</button>
+<button class="eg" onclick="try{document.getElementById('ecran').value=eval(document.getElementById('ecran').value)}catch(e){document.getElementById('ecran').value='Erreur'}">=</button>
+</div>
+</div>
+</body>
+</html>
