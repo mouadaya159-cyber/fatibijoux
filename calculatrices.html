@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آلة حاسبة فاتي</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#FFF8E1;font-family:Arial;text-align:center;padding:15px}
+h1{color:#B8860B;font-size:26px;margin:5px} .sub{color:#888;font-size:13px;margin-bottom:15px}
+.box{background:white;border:2px solid #FFD700;border-radius:15px;padding:15px;max-width:400px;margin:10px auto;box-shadow:0 4px 10px rgba(0,0,0,0.1)}
+input{width:100%;padding:12px;border:2px solid #FFD700;border-radius:10px;font-size:18px;text-align:center;margin:5px 0;outline:none}
+select{width:100%;padding:12px;border-radius:10px;font-size:16px;margin:5px 0}
+button{background:#FFD700;border:none;padding:13px;border-radius:10px;font-size:18px;font-weight:bold;width:100%;margin-top:8px}
+.result{background:#FFF3CD;padding:12px;border-radius:10px;font-size:22px;font-weight:bold;margin-top:10px}
+.offline{background:#4CAF50;color:white;padding:5px 12px;border-radius:20px;font-size:12px;display:inline-block}
+</style>
+</head>
+<body>
+<h1>💎 آلة حاسبة فاتي 💎</h1>
+<div class="sub"><span class="offline">● تخدم بلا انترنت</span> | FATI BIJOUX</div>
+
+<div class="box">
+<h3>⚖️ حاسبة الذهب</h3>
+<input id="poids" type="number" placeholder="الوزن بالغرام - مثال: 10">
+<input id="prixGramme" type="number" placeholder="ثمن الغرام - مثال: 850">
+<button onclick="calcOr()">احسب الثمن</button>
+<div class="result" id="resOr">0 درهم</div>
+</div>
+
+<div class="box">
+<h3>🧮 حاسبة عادية</h3>
+<input id="calc" type="text" placeholder="مثال: 1500+250" style="font-size:22px">
+<button onclick="calcNormal()">= النتيجة</button>
+<div class="result" id="resNormal">0</div>
+</div>
+
+<div class="box">
+<h3>💰 حاسبة الربح</h3>
+<input id="achat" type="number" placeholder="ثمن الشراء">
+<input id="vente" type="number" placeholder="ثمن البيع">
+<button onclick="calcBenef()">احسب الربح</button>
+<div class="result" id="resBenef">0 درهم</div>
+</div>
+
+<script>
+function calcOr(){
+let p=parseFloat(document.getElementById('poids').value)||0;
+let pr=parseFloat(document.getElementById('prixGramme').value)||0;
+document.getElementById('resOr').innerText=(p*pr).toFixed(2)+' درهم';
+}
+function calcNormal(){
+try{document.getElementById('resNormal').innerText=eval(document.getElementById('calc').value)}catch(e){document.getElementById('resNormal').innerText='خطأ'}
+}
+function calcBenef(){
+let a=parseFloat(document.getElementById('achat').value)||0;
+let v=parseFloat(document.getElementById('vente').value)||0;
+document.getElementById('resBenef').innerText=(v-a).toFixed(2)+' درهم';
+}
+</script>
+</body>
+  </html>
